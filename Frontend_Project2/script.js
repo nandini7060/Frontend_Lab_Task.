@@ -1,14 +1,7 @@
 
-// =====================================
-// 1. TO-DO LIST
-// =====================================
 
-
-// Get saved tasks from LocalStorage
 let savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-
-// Remove empty or invalid tasks
 let tasks = [];
 
 if (Array.isArray(savedTasks)) {
@@ -22,22 +15,13 @@ if (Array.isArray(savedTasks)) {
     });
 
 }
-
-
-// Save cleaned tasks
 saveTasks();
-
-
-// Function to add a task
 function addTask() {
 
     let input = document.getElementById("taskInput");
 
     let taskName = input.value.trim();
-
-
-    // Check empty input
-    if (taskName === "") {
+ if (taskName === "") {
 
         alert("Please enter a task!");
 
@@ -45,19 +29,14 @@ function addTask() {
 
     }
 
-
-    // Create a new task
-    let newTask = {
+let newTask = {
 
         name: taskName,
 
         completed: false
 
     };
-
-
-    // Add task to array
-    tasks.push(newTask);
+ tasks.push(newTask);
 
 
     saveTasks();
@@ -68,8 +47,6 @@ function addTask() {
 
 }
 
-
-// Function to display tasks
 function displayTasks() {
 
     let taskList = document.getElementById("taskList");
@@ -77,11 +54,11 @@ function displayTasks() {
     let emptyMessage = document.getElementById("emptyMessage");
 
 
-    // Clear old rows
+ 
     taskList.innerHTML = "";
 
 
-    // Show empty message if no tasks
+   
     if (tasks.length === 0) {
 
         emptyMessage.style.display = "block";
@@ -92,23 +69,17 @@ function displayTasks() {
 
     }
 
-
-    // Display each task
-    tasks.forEach(function(task, index) {
+ tasks.forEach(function(task, index) {
 
         let li = document.createElement("li");
 
-
-        // Create checkbox
-        let checkbox = document.createElement("input");
+     let checkbox = document.createElement("input");
 
         checkbox.type = "checkbox";
 
         checkbox.checked = task.completed;
 
-
-        // Update task status
-        checkbox.addEventListener("change", function() {
+  checkbox.addEventListener("change", function() {
 
             tasks[index].completed = checkbox.checked;
 
@@ -119,13 +90,12 @@ function displayTasks() {
         });
 
 
-        // Create task name
-        let span = document.createElement("span");
+ let span = document.createElement("span");
 
         span.textContent = task.name;
 
 
-        // Create delete button
+     
         let deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
@@ -133,7 +103,7 @@ function displayTasks() {
         deleteButton.className = "delete-btn";
 
 
-        // Delete task
+      
         deleteButton.addEventListener("click", function() {
 
             tasks.splice(index, 1);
@@ -143,18 +113,12 @@ function displayTasks() {
             displayTasks();
 
         });
-
-
-        // Add completed class
-        if (task.completed) {
+    if (task.completed) {
 
             li.classList.add("completed");
 
         }
-
-
-        // Add elements to list
-        li.appendChild(checkbox);
+       li.appendChild(checkbox);
 
         li.appendChild(span);
 
@@ -163,26 +127,15 @@ function displayTasks() {
         taskList.appendChild(li);
 
     });
-
-
-    // Update all statistics
-    updateProgress();
+ updateProgress();
 
 }
 
-
-// Save tasks in LocalStorage
 function saveTasks() {
 
     localStorage.setItem("tasks", JSON.stringify(tasks));
 
 }
-
-
-
-// =====================================
-// 2. DASHBOARD PROGRESS
-// =====================================
 
 function updateProgress() {
 
@@ -201,13 +154,7 @@ function updateProgress() {
         }
 
     });
-
-
-    // Calculate remaining tasks
-    let remaining = total - completed;
-
-
-    // Calculate percentage
+   let remaining = total - completed;
     let percentage = 0;
 
     if (total > 0) {
@@ -215,10 +162,7 @@ function updateProgress() {
         percentage = Math.round((completed / total) * 100);
 
     }
-
-
-    // Update dashboard cards
-    document.getElementById("totalTasks").textContent = total;
+document.getElementById("totalTasks").textContent = total;
 
     document.getElementById("completedTasks").textContent = completed;
 
@@ -226,17 +170,10 @@ function updateProgress() {
         percentage + "%";
 
 
-    // Update study goals
+   
     updateStudyGoals(completed, remaining);
 
 }
-
-
-
-// =====================================
-// 3. TODAY'S STUDY GOALS
-// =====================================
-
 function updateStudyGoals(completed, remaining) {
 
     let completedList =
@@ -244,16 +181,10 @@ function updateStudyGoals(completed, remaining) {
 
     let remainingList =
         document.getElementById("remainingList");
-
-
-    // Clear previous lists
-    completedList.innerHTML = "";
+  completedList.innerHTML = "";
 
     remainingList.innerHTML = "";
-
-
-    // Separate completed and remaining tasks
-    tasks.forEach(function(task) {
+tasks.forEach(function(task) {
 
         let li = document.createElement("li");
 
@@ -272,37 +203,19 @@ function updateStudyGoals(completed, remaining) {
 
     });
 
-
-    // Update counts
-    document.getElementById("goalCompletedCount").textContent =
+ document.getElementById("goalCompletedCount").textContent =
         completed;
 
     document.getElementById("goalRemainingCount").textContent =
         remaining;
 
 }
-
-
-
-// =====================================
-// 4. STUDY TIMETABLE
-// =====================================
-
-
-// Get all time dropdowns
 let timeSelects = document.querySelectorAll(".timeSlot");
-
-
-// Get all subject dropdowns
 let subjectSelects = document.querySelectorAll(".subject");
 
-
-// Get saved timetable
 let savedTimetable =
     JSON.parse(localStorage.getItem("timetable")) || [];
 
-
-// Restore previous selections
 timeSelects.forEach(function(time, index) {
 
     if (savedTimetable[index]) {
@@ -315,15 +228,9 @@ timeSelects.forEach(function(time, index) {
     }
 
 });
-
-
-// Function to save timetable
 function saveTimetable() {
 
     let timetable = [];
-
-
-    // Store time and subject together
     timeSelects.forEach(function(time, index) {
 
         let entry = {
@@ -337,39 +244,21 @@ function saveTimetable() {
         timetable.push(entry);
 
     });
-
-
-    // Save timetable in LocalStorage
-    localStorage.setItem(
+  localStorage.setItem(
         "timetable",
         JSON.stringify(timetable)
     );
 
 }
-
-
-// Save when time is changed
 timeSelects.forEach(function(time) {
 
     time.addEventListener("change", saveTimetable);
 
 });
-
-
-// Save when subject is changed
 subjectSelects.forEach(function(subject) {
 
     subject.addEventListener("change", saveTimetable);
 
 });
-
-
-
-// =====================================
-// 5. INITIALIZE DASHBOARD
-// =====================================
-
-
-// Display tasks when website opens
 displayTasks();
 
